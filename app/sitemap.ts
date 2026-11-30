@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (let i = 0; i < categories.length; i++) {
       const categoryItem = categories[i];
       arr.push({
-        url: `${mainUrl}/${categoryUrlConverter({ id: categoryItem.id, title: categoryItem.categoryName })}`,
+        url: `${mainUrl}${categoryUrlConverter({ id: categoryItem.id, title: categoryItem.categoryName })}`,
         lastModified: new Date(),
         changeFrequency: "daily",
         priority: 0.8,
@@ -29,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       for (let k = 1; k <= totalPages; k++) {
         arr.push({
-          url: `${mainUrl}/${categoryUrlConverter({ id: categoryItem.id, title: categoryItem.categoryName })}?page=${k}`,
+          url: `${mainUrl}${categoryUrlConverter({ id: categoryItem.id, title: categoryItem.categoryName })}?page=${k}`,
           lastModified: new Date(),
           changeFrequency: "daily",
           priority: 0.8,
@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (let i = 0; i < articles.length; i++) {
       const articleItem = articles[i];
       arr.push({
-        url: `${mainUrl}/${newsUrlConverter({ id: articleItem.id, categoryName: articleItem.category!.categoryName, title: articleItem.title })}`,
+        url: `${mainUrl}${newsUrlConverter({ id: articleItem.id, categoryName: articleItem.category!.categoryName, title: articleItem.title })}`,
         lastModified: new Date(),
         changeFrequency: "yearly",
         priority: 0.8,
